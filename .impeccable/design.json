@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T14:40:00Z",
+  "title": "Design System: TextBridge",
+  "extensions": {
+    "colorMeta": {
+      "chrome-yellow": { "role": "primary", "displayName": "Chrome Yellow", "tonalRamp": ["#3d3000", "#6b5400", "#9c7a00", "#cf9f00", "#f2be00", "#f6d04d", "#f8e7a6", "#fdf6dc"] },
+      "ultramarine": { "role": "secondary", "displayName": "Ultramarine", "tonalRamp": ["#0d1640", "#16266e", "#1d349a", "#2443b5", "#5068c6", "#8a9ad9", "#d5dcf3", "#eef1fb"] },
+      "grass": { "role": "secondary", "displayName": "Grass", "tonalRamp": ["#122608", "#1f420e", "#336b18", "#4e9a2c", "#76b55a", "#a6d08f", "#d3e6c6", "#eef6e9"] },
+      "vermilion": { "role": "tertiary", "displayName": "Vermilion (errors only)", "tonalRamp": ["#3d0d04", "#5c1407", "#a3200a", "#d9381e", "#e66a54", "#f09c8c", "#fde4da", "#fff4f0"] },
+      "ink": { "role": "neutral", "displayName": "Print Ink", "tonalRamp": ["#17150f", "#2c2920", "#4a4538", "#6b6553", "#8c846e", "#b3ab94", "#d3ccb8", "#f3efe4"] }
+    },
+    "typographyMeta": {
+      "page-title": { "displayName": "Board title", "purpose": "One per page, on the section board." },
+      "lede": { "displayName": "Book serif", "purpose": "Helper prose and empty states only." },
+      "label": { "displayName": "Machine voice", "purpose": "Field labels, buttons, table heads." },
+      "data": { "displayName": "Tabular data", "purpose": "Phone numbers, refs, counts, timestamps." }
+    },
+    "shadows": [
+      { "name": "leaf", "value": "0 1px 0 rgba(23,21,15,.25), 0 10px 24px -14px rgba(23,21,15,.45)", "purpose": "The only elevation: a leaf above its board." },
+      { "name": "tab-current", "value": "4px 6px 14px -8px rgba(23,21,15,.6)", "purpose": "The extended current tab." }
+    ],
+    "motion": [
+      { "name": "hinge", "value": "90ms steps(2, end)", "purpose": "Every state change; no easing curves. Disabled under reduced motion." }
+    ],
+    "breakpoints": [
+      { "name": "single-column", "value": "1100px" },
+      { "name": "phone", "value": "760px" }
+    ]
+  },
+  "components": [
+    { "name": "Primary Button", "kind": "button", "refersTo": "button-primary", "description": "Main action on a page, in the section hue.",
+      "html": "<button class=\"ds-btn-primary\">SEND SMS <svg width=\"16\" height=\"16\" viewBox=\"0 0 20 20\"><path d=\"M3 10h13M11 5l5 5-5 5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"/></svg></button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;gap:.6rem;background:#f2be00;color:#17150f;border:1.5px solid #17150f;border-radius:3px;padding:1rem 1.6rem;font:600 .875rem/1 'Spline Sans Mono',monospace;letter-spacing:.07em;transition:background 90ms steps(2,end),color 90ms steps(2,end)}.ds-btn-primary:hover{background:#17150f;color:#f3efe4}.ds-btn-primary:focus-visible{outline:2px solid #17150f;outline-offset:2px;box-shadow:0 0 0 5px #f2be00}" },
+    { "name": "Secondary Button", "kind": "button", "refersTo": "button-secondary", "description": "Row actions such as Check status.",
+      "html": "<button class=\"ds-btn-sec\">CHECK STATUS</button>",
+      "css": ".ds-btn-sec{background:#fffdf6;color:#17150f;border:1.5px solid #17150f;border-radius:3px;padding:.55rem .8rem;font:600 .75rem/1 'Spline Sans Mono',monospace;letter-spacing:.07em}.ds-btn-sec:hover{background:#17150f;color:#f3efe4}" },
+    { "name": "Text Field", "kind": "input", "refersTo": "input", "description": "Standard input on a leaf.",
+      "html": "<input class=\"ds-input\" placeholder=\"09171234567\">",
+      "css": ".ds-input{background:#fffdf6;color:#17150f;border:1.5px solid #8c846e;border-radius:3px;padding:.7rem .85rem;font:400 1rem 'Spline Sans Mono',monospace}.ds-input:hover{border-color:#17150f}.ds-input:focus-visible{outline:0;border-color:#17150f;box-shadow:0 0 0 3px #f2be00,0 0 0 4.5px #17150f}" },
+    { "name": "Errata Slip", "kind": "custom", "refersTo": "errata-slip", "description": "Every validation or provider error.",
+      "html": "<p class=\"ds-errata\">Invalid phone number. Use +639171234567 or 09171234567.</p>",
+      "css": ".ds-errata{background:#fde4da;border:1.5px solid #d9381e;border-radius:2px;padding:.55rem .75rem;color:#5c1407;font:500 .9375rem 'Archivo',sans-serif}" },
+    { "name": "Status Mark", "kind": "chip", "description": "Filled = delivered, half = pending, struck = failed, hollow = not sent; text always follows.",
+      "html": "<span class=\"ds-status\"><i class=\"ds-mark\"></i>Sent by phone</span>",
+      "css": ".ds-status{display:inline-flex;align-items:center;gap:.5rem;font:600 .9375rem 'Archivo',sans-serif;color:#17150f}.ds-mark{width:.85rem;height:.85rem;border-radius:50%;border:2px solid #2443b5;background:linear-gradient(90deg,#2443b5 50%,transparent 50%)}" },
+    { "name": "Section Tab", "kind": "nav", "description": "Signature: stepped tab on the fore edge; height grows with section extent; current extends furthest.",
+      "html": "<a class=\"ds-tab\"><span>HISTORY</span><b>5</b></a>",
+      "css": ".ds-tab{display:inline-flex;flex-direction:column;align-items:center;justify-content:space-between;width:52px;min-height:120px;padding:.9rem 0 .7rem;background:#2443b5;color:#fff;border:1.5px solid #17150f;border-left:0;border-radius:0 6px 6px 0;text-decoration:none}.ds-tab span{writing-mode:vertical-rl;transform:rotate(180deg);font:700 .9375rem/1 'Archivo Narrow',sans-serif;letter-spacing:.08em}.ds-tab b{font:500 .75rem 'Spline Sans Mono',monospace}" }
+  ],
+  "narrative": {
+    "northStar": "The manual opened at its section",
+    "overview": "Each page is a full-strength section board; work sits on milk-acetate leaves hinged above it; a stepped tab rail on the fore edge shows where you are and how much each section holds.",
+    "keyCharacteristics": ["Full-hue section boards", "Translucent leaves with punched holes", "Stepped tab rail", "Mono machine voice for data", "Vermilion errata slips"],
+    "rules": [
+      { "name": "One board, one hue", "body": "Every accent on a page uses its section hue.", "section": "colors" },
+      { "name": "Vermilion is held out", "body": "Only errors and failures are vermilion.", "section": "colors" },
+      { "name": "Machine voice in mono", "body": "Numbers, IDs and labels in mono; sentences never.", "section": "typography" }
+    ],
+    "dos": ["Keep submitted and delivered visibly different", "Use mono for every number and ID"],
+    "donts": ["No cream page ground", "No panels nested in leaves", "No kickers above headings", "No CSS bevels or embossing"]
+  }
+}

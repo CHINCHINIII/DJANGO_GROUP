@@ -1,0 +1,80 @@
+{% extends 'sms_app/base.html' %}
+{% load static %}
+{% block title %}Send SMS{% endblock %}
+{% block section %}send{% endblock %}
+{% block heading %}New text{% endblock %}
+{% block lede %}Goes out from the org's TextBee phone as a normal text. Only send to people who agreed to receive messages.{% endblock %}
+{% block content %}
+<div class="grid-compose">
+  <form method="post" novalidate id="sms-form" class="leaf leaf-bound">
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="errata" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+
+    <fieldset class="field">
+      <legend class="label">Recipient</legend>
+      {% if contacts %}
+      <label class="sublabel" for="contact-picker">Saved contact</label>
+      <select id="contact-picker">
+        <option value="">Choose a contact, or type a number below</option>
+        {% for c in contacts %}<option value="{{ c.phone_number }}">{{ c.name }} · {{ c.phone_number }}</option>{% endfor %}
+      </select>
+      {% endif %}
+      <label class="sublabel" for="{{ form.recipient.id_for_label }}">Phone number</label>
+      <input type="tel" name="{{ form.recipient.html_name }}" id="{{ form.recipient.id_for_label }}"
+             value="{{ form.recipient.value|default_if_none:'' }}" maxlength="25" class="num"
+             placeholder="09171234567" autocomplete="tel"
+             aria-describedby="recipient-help{% if form.recipient.errors %} recipient-err{% endif %}"
+             {% if form.recipient.errors %}aria-invalid="true"{% endif %}>
+      <p class="help" id="recipient-help">Numbers starting with 0 are changed to +63 automatically.</p>
+      {% for e in form.recipient.errors %}<p class="errata" id="recipient-err">{{ e }}</p>{% endfor %}
+    </fieldset>
+
+    <div class="field">
+      <div class="label-row">
+        <label class="label" for="{{ form.message.id_for_label }}">Message</label>
+        <span class="num counter" id="char-count" aria-live="polite">0 / {{ max_length }}</span>
+      </div>
+      <textarea name="{{ form.message.html_name }}" id="{{ form.message.id_for_label }}" rows="5"
+                maxlength="{{ max_length }}" placeholder="e.g. Reminder: General Assembly tomorrow, 3:00 PM at the AVR."
+                aria-describedby="segment-count{% if form.message.errors %} message-err{% endif %}"
+                {% if form.message.errors %}aria-invalid="true"{% endif %}>{{ form.message.value|default_if_none:'' }}</textarea>
+      <p class="help num" id="segment-count">0 SMS parts</p>
+      {% for e in form.message.errors %}<p class="errata" id="message-err">{{ e }}</p>{% endfor %}
+    </div>
+
+    <div class="actions">
+      <button type="submit" class="btn btn-primary" id="send-btn"><span>Send SMS</span><svg class="icon"><use href="#i-arrow"/></svg></button>
+      <p class="help">You'll see “submitted” first. It only shows Delivered once the phone confirms it.</p>
+    </div>
+  </form>
+
+  <aside class="stack">
+    <section class="leaf" aria-labelledby="preview-h">
+      <h2 class="leaf-head" id="preview-h">Preview</h2>
+      <p class="preview-to">To <span class="num" id="preview-to">no number yet</span></p>
+      <div class="preview-body" id="preview-body"><span class="placeholder">Your message will appear here as the recipient will read it.</span></div>
+    </section>
+
+    <section class="leaf" aria-labelledby="recent-h">
+      <div class="leaf-head-row">
+        <h2 class="leaf-head" id="recent-h">Recent texts</h2>
+        <a class="link" href="{% url 'sms_app:history' %}">All history</a>
+      </div>
+      {% if recent %}
+      <ul class="ledger">
+        {% for sms in recent %}
+        <li>
+          <span class="num ref">{{ sms.ref }}</span>
+          <span class="ledger-main"><span class="num">{{ sms.recipient }}</span><span class="excerpt">{{ sms.body|truncatechars:48 }}</span></span>
+          <span class="status status-{{ sms.mark }}"><i class="mark" aria-hidden="true"></i>{{ sms.get_status_display }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p class="empty">Nothing sent yet. Your first text will be listed here with its status.</p>
+      {% endif %}
+    </section>
+  </aside>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'sms_app/compose.js' %}"></script>{% endblock %}

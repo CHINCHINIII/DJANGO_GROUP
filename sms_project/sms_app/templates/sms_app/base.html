@@ -1,0 +1,68 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Send SMS{% endblock %} · TextBridge</title>
+  <link rel="preload" href="{% static 'sms_app/fonts/archivo-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link href="{% static 'sms_app/fonts.css' %}" rel="stylesheet">
+  <link href="{% static 'sms_app/style.css' %}?v=5" rel="stylesheet">
+</head>
+{% with here=request.resolver_match.url_name %}
+<body class="section-{% block section %}send{% endblock %}">
+  <svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow" viewBox="0 0 20 20"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 20 20"><path d="M10 3v14M3 10h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 20 20"><path d="M16 10a6 6 0 1 1-2-4.5M16 3v4h-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 20 20"><path d="M4 6h12M8 6V3.5h4V6M5.5 6l.8 10.5h7.4L14.5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></symbol>
+    <symbol id="i-close" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></symbol>
+  </svg>
+
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="topbar">
+    <a class="brand" href="{% url 'sms_app:send_sms' %}">TextBridge<span>SMS through TextBee</span></a>
+    <nav class="mainnav" aria-label="Main">
+      <a href="{% url 'sms_app:send_sms' %}" class="t-send" {% if here == 'send_sms' %}aria-current="page"{% endif %}>Send SMS</a>
+      <a href="{% url 'sms_app:history' %}" class="t-history" {% if here == 'history' %}aria-current="page"{% endif %}>History</a>
+      <a href="{% url 'sms_app:contacts' %}" class="t-contacts" {% if here == 'contacts' %}aria-current="page"{% endif %}>Contacts</a>
+    </nav>
+  </header>
+
+  <div class="board">
+    <div class="board-inner">
+      <h1 class="page-title">{% block heading %}New text{% endblock %}</h1>
+      <p class="page-lede">{% block lede %}{% endblock %}</p>
+      {% block board_extra %}{% endblock %}
+    </div>
+  </div>
+
+  <main id="content" class="sheet">
+    {% if messages %}
+      <div class="notices" role="status">
+      {% for message in messages %}
+        <div class="notice notice-{{ message.tags }}">
+          <span class="notice-tag">{% if message.tags == 'error' %}Errata{% elif message.tags == 'warning' %}Note{% elif message.tags == 'success' %}Done{% else %}Update{% endif %}</span>
+          <p>{{ message }}</p>
+        </div>
+      {% endfor %}
+      </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <nav class="tabrail" aria-label="Sections">
+    <a href="{% url 'sms_app:send_sms' %}" class="tab t-send" style="--extent: 4" {% if here == 'send_sms' %}aria-current="page"{% endif %}><span>Send</span></a>
+    <a href="{% url 'sms_app:history' %}" class="tab t-history" style="--extent: {{ rail_counts.history|add:4 }}" {% if here == 'history' %}aria-current="page"{% endif %}><span>History</span><b>{{ rail_counts.history }}</b></a>
+    <a href="{% url 'sms_app:contacts' %}" class="tab t-contacts" style="--extent: {{ rail_counts.contacts|add:4 }}" {% if here == 'contacts' %}aria-current="page"{% endif %}><span>Contacts</span><b>{{ rail_counts.contacts }}</b></a>
+  </nav>
+
+  <footer class="colophon">
+    <span>TextBridge</span>
+    <span>IT 120 – Integrative Programming and Technologies</span>
+    <span>Herbolingo · Laurente · Emboy</span>
+  </footer>
+  {% block scripts %}{% endblock %}
+</body>
+{% endwith %}
+</html>

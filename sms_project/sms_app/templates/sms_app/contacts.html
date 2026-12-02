@@ -1,0 +1,50 @@
+{% extends 'sms_app/base.html' %}
+{% block title %}Contacts{% endblock %}
+{% block section %}contacts{% endblock %}
+{% block heading %}Contacts{% endblock %}
+{% block lede %}Save the members you text often, then pick them from the Send page instead of typing numbers.{% endblock %}
+{% block content %}
+<div class="grid-contacts">
+  <form method="post" novalidate class="leaf leaf-bound">
+    {% csrf_token %}
+    <h2 class="leaf-head">Add a contact</h2>
+    {% for field in form %}
+    <div class="field">
+      <label class="label" for="{{ field.id_for_label }}">{% if field.name == 'phone_number' %}Phone number{% else %}Name{% endif %}</label>
+      <input type="{% if field.name == 'phone_number' %}tel{% else %}text{% endif %}" name="{{ field.html_name }}" id="{{ field.id_for_label }}"
+             value="{{ field.value|default_if_none:'' }}" {% if field.name == 'phone_number' %}class="num" placeholder="09171234567"{% else %}placeholder="Juan Dela Cruz"{% endif %}
+             {% if field.errors %}aria-invalid="true" aria-describedby="{{ field.id_for_label }}-err"{% endif %}>
+      {% for e in field.errors %}<p class="errata" id="{{ field.id_for_label }}-err">{{ e }}</p>{% endfor %}
+    </div>
+    {% endfor %}
+    <div class="actions"><button class="btn btn-primary"><svg class="icon"><use href="#i-plus"/></svg><span>Save contact</span></button></div>
+  </form>
+
+  <section class="leaf" aria-labelledby="list-h">
+    <h2 class="leaf-head" id="list-h">Saved contacts <span class="num muted">{{ contacts|length }}</span></h2>
+    {% if contacts %}
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th scope="col">Name</th><th scope="col">Phone number</th><th scope="col"><span class="sr">Actions</span></th></tr></thead>
+        <tbody>
+        {% for c in contacts %}
+          <tr>
+            <td>{{ c.name }}</td>
+            <td class="num nowrap">{{ c.phone_number }}</td>
+            <td class="row-actions">
+              <a class="btn btn-secondary btn-sm" href="{% url 'sms_app:send_sms' %}?contact={{ c.pk }}"><span>Text</span><svg class="icon"><use href="#i-arrow"/></svg></a>
+              <form method="post" action="{% url 'sms_app:contact_delete' c.pk %}">{% csrf_token %}
+                <button class="btn btn-danger btn-sm" aria-label="Delete {{ c.name }}"><svg class="icon"><use href="#i-trash"/></svg><span>Delete</span></button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <p class="empty">No contacts yet. Add one on the left and it will show up in the Send page's contact picker.</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

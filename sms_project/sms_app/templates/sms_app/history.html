@@ -1,0 +1,53 @@
+{% extends 'sms_app/base.html' %}
+{% block title %}History{% endblock %}
+{% block section %}history{% endblock %}
+{% block heading %}History{% endblock %}
+{% block lede %}Every attempt, sent or not. “Queued”, “Sending” and “Sent by phone” are not delivery yet; only Delivered means the network confirmed it.{% endblock %}
+{% block board_extra %}
+<dl class="tally">
+  <div><dt>Attempts</dt><dd class="num">{{ stats.total }}</dd></div>
+  <div><dt><i class="mark mark-filled" aria-hidden="true"></i>Delivered</dt><dd class="num">{{ stats.delivered }}</dd></div>
+  <div><dt><i class="mark mark-half" aria-hidden="true"></i>Pending</dt><dd class="num">{{ stats.pending }}</dd></div>
+  <div><dt><i class="mark mark-struck" aria-hidden="true"></i>Failed or not sent</dt><dd class="num">{{ stats.failed }}</dd></div>
+</dl>
+{% endblock %}
+{% block content %}
+<section class="leaf leaf-bound leaf-wide">
+  <nav class="filters" aria-label="Filter by status">
+    <a href="{% url 'sms_app:history' %}" {% if not status_filter %}aria-current="true"{% endif %}>All <span class="num">{{ stats.total }}</span></a>
+    {% for value, label, count in status_tabs %}
+      <a href="?status={{ value }}" {% if value == status_filter %}aria-current="true"{% endif %}>{{ label }} <span class="num">{{ count }}</span></a>
+    {% endfor %}
+  </nav>
+
+  {% if sms_list %}
+  <div class="table-wrap">
+    <table class="table table-stack">
+      <thead><tr><th scope="col">Ref.</th><th scope="col">Date</th><th scope="col">Recipient</th><th scope="col">Message</th><th scope="col">Status</th><th scope="col"><span class="sr">Actions</span></th></tr></thead>
+      <tbody>
+      {% for sms in sms_list %}
+        <tr>
+          <td class="num ref nowrap" data-label="Ref.">{{ sms.ref }}</td>
+          <td class="num nowrap c-date" data-label="Date">{{ sms.created_at|date:"M d, H:i" }}</td>
+          <td class="num nowrap c-to" data-label="To">{{ sms.recipient }}</td>
+          <td class="msg-cell">{{ sms.body|truncatechars:90 }}{% if sms.error_message %}<p class="errata errata-inline">{{ sms.error_message }}</p>{% endif %}</td>
+          <td class="c-status"><span class="status status-{{ sms.mark }}"><i class="mark" aria-hidden="true"></i>{{ sms.get_status_display }}</span></td>
+          <td class="row-actions">
+            {% if sms.provider_sid and not sms.is_final %}
+            <form method="post" action="{% url 'sms_app:refresh_status' sms.pk %}">{% csrf_token %}
+              <button class="btn btn-secondary btn-sm"><svg class="icon"><use href="#i-refresh"/></svg><span>Check status</span></button>
+            </form>
+            {% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% elif status_filter %}
+  <p class="empty">No texts with this status. <a class="link" href="{% url 'sms_app:history' %}">Show all texts</a></p>
+  {% else %}
+  <p class="empty">No texts yet. <a class="link" href="{% url 'sms_app:send_sms' %}">Send your first one</a> and it will be listed here with its status.</p>
+  {% endif %}
+</section>
+{% endblock %}
