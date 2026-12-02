@@ -1,0 +1,37 @@
+# Virtual environment
+venv/
+.venv/
+env/
+
+# Secrets - never commit real credentials
+.env
+*.env
+!.env.example
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Local database
+db.sqlite3
+db.sqlite3-journal
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Collected static / media
+staticfiles/
+media/
+
+.impeccable/cache/
+
+# Impeccable working files (keep PRODUCT.md, DESIGN.md, .impeccable/design.json, .impeccable/surfaces/)
+.impeccable/mocks/
+.impeccable/review/
+.impeccable/questions/
+.impeccable/reference/
+.impeccable/*.txt
+.impeccable/*.md
