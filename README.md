@@ -237,5 +237,6 @@ Record the outcome here before submitting:
 ---
 
 ## Demo Video
+https://drive.google.com/drive/folders/1G445rCkjq1FYrg6S1SdacnlNUXzFHVPf?usp=sharing
 
-_Link: to be added_ (3–10 minutes; shows the UI, sending to a verified number, success/error feedback, a validation test, the additional features, and member contributions — without showing any credentials).
+Note: Restricted to CarSU email.
